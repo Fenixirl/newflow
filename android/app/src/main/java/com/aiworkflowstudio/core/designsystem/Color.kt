@@ -2,31 +2,46 @@ package com.aiworkflowstudio.core.designsystem
 
 import androidx.compose.ui.graphics.Color
 
-// Polished commercial dark palette inspired by Linear / n8n / modern developer dashboards.
-val ObsidianBg = Color(0xFF0B0E14)
-val SlateSurface = Color(0xFF131823)
-val SlateSurfaceVariant = Color(0xFF1B2230)
-val SlateOutline = Color(0xFF2B3447)
-val TextPrimaryDark = Color(0xFFEAF0F7)
-val TextSecondaryDark = Color(0xFF98A6BC)
+// Quiet graphite dark ramp inspired by drafting tables and technical control rooms.
+val GraphiteDeepDark = Color(0xFF0F0F10)
+val ObsidianBg = Color(0xFF141415)
+val SlateSurface = Color(0xFF19191B)
+val SlateSurfaceVariant = Color(0xFF232325)
+val SlateOutline = Color(0xFF2E2E32)
+val TextPrimaryDark = Color(0xFFEDEDED)
+val TextSecondaryDark = Color(0xFFA1A1A6)
+val TextMutedDark = Color(0xFF909097)
+val HairlineDark = TextPrimaryDark.copy(alpha = 0.08f)
 
-// Clean light theme palette.
-val LightBg = Color(0xFFF6F8FC)
+// Quiet graphite light ramp.
+val LightBg = Color(0xFFFAFAFA)
 val LightSurface = Color(0xFFFFFFFF)
-val LightSurfaceVariant = Color(0xFFEBF0F7)
-val LightOutline = Color(0xFFD0D8E5)
-val TextPrimaryLight = Color(0xFF111827)
-val TextSecondaryLight = Color(0xFF4B5563)
+val LightSurfaceVariant = Color(0xFFF4F4F5)
+val LightOutline = Color(0xFFD4D4D8)
+val TextPrimaryLight = Color(0xFF171717)
+val TextSecondaryLight = Color(0xFF525252)
+val TextMutedLight = Color(0xFF66666B)
+val HairlineLight = TextPrimaryLight.copy(alpha = 0.08f)
 
-// Brand accents.
-val IndigoPrimary = Color(0xFF6366F1)
-val IndigoPrimaryLight = Color(0xFF4F46E5)
-val CyanAccent = Color(0xFF22D3EE)
-val EmeraldSuccess = Color(0xFF10B981)
-val AmberWarning = Color(0xFFF59E0B)
-val RoseError = Color(0xFFEF4444)
+// Brand accent (cool teal, non-purple) and WCAG-passing semantic tones.
+val TealAccentDark = Color(0xFF2DD4BF)
+val TealAccentLight = Color(0xFF0F766E)
+val PositiveDark = Color(0xFF4CC38A)
+val PositiveLight = Color(0xFF15803D)
+val WarningDark = Color(0xFFF59E0B)
+val WarningLight = Color(0xFFB45309)
+val NegativeDark = Color(0xFFF06064)
+val NegativeLight = Color(0xFFDC2626)
 
-// Distinct node category colors (Categories A–H).
+// Backward-compatible exported aliases kept for editor and shared components.
+val IndigoPrimary = TealAccentDark
+val IndigoPrimaryLight = TealAccentLight
+val CyanAccent = TealAccentDark
+val EmeraldSuccess = PositiveDark
+val AmberWarning = WarningDark
+val RoseError = NegativeLight
+
+// Distinct node category colors (Categories A–H), reserved for canvas stripes and small dots.
 val CatTriggers = Color(0xFFF59E0B)
 val CatAi = Color(0xFF8B5CF6)
 val CatLogic = Color(0xFF3B82F6)
@@ -35,3 +50,8 @@ val CatApi = Color(0xFF10B981)
 val CatCode = Color(0xFFEC4899)
 val CatDatabase = Color(0xFFF97316)
 val CatCommunication = Color(0xFF14B8A6)
+
+fun semanticPositive(isDark: Boolean): Color = if (isDark) PositiveDark else PositiveLight
+fun semanticWarning(isDark: Boolean): Color = if (isDark) WarningDark else WarningLight
+fun semanticNegative(isDark: Boolean): Color = if (isDark) NegativeDark else NegativeLight
+fun semanticMuted(isDark: Boolean): Color = if (isDark) TextMutedDark else TextMutedLight

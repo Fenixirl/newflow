@@ -22,7 +22,11 @@ class MainActivity : ComponentActivity() {
         setContent {
             val state by viewModel.uiState.collectAsStateWithLifecycle()
             AIWorkflowStudioTheme(darkTheme = state.darkTheme) {
-                StudioRoot(state = state, viewModel = viewModel)
+                StudioRoot(
+                    state = state,
+                    viewModel = viewModel,
+                    repository = (application as WorkflowStudioApp).container.repository,
+                )
             }
         }
     }

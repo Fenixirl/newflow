@@ -238,6 +238,25 @@ data class NodeCatalogItemDto(
     @SerialName("target_phase") val targetPhase: Int,
 )
 
+@Serializable
+data class ValidationIssueDto(
+    val severity: String,
+    val code: String,
+    val message: String,
+    @SerialName("node_id") val nodeId: String? = null,
+    @SerialName("edge_id") val edgeId: String? = null,
+)
+
+@Serializable
+data class ValidationResultDto(
+    val valid: Boolean,
+    @SerialName("schema_version") val schemaVersion: String,
+    @SerialName("node_count") val nodeCount: Int,
+    @SerialName("edge_count") val edgeCount: Int,
+    @SerialName("execution_order") val executionOrder: List<String> = emptyList(),
+    val issues: List<ValidationIssueDto> = emptyList(),
+)
+
 data class StarterTemplate(
     val id: String,
     val title: String,
