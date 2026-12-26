@@ -12,8 +12,10 @@ import com.aiworkflowstudio.core.model.ProviderModelsDto
 import com.aiworkflowstudio.core.model.ProviderTestDto
 import com.aiworkflowstudio.core.model.RegisterRequest
 import com.aiworkflowstudio.core.model.UserDto
+import com.aiworkflowstudio.core.model.ValidationResultDto
 import com.aiworkflowstudio.core.model.WorkflowCreateRequest
 import com.aiworkflowstudio.core.model.WorkflowDetailDto
+import com.aiworkflowstudio.core.model.WorkflowDocumentV1
 import com.aiworkflowstudio.core.model.WorkflowSummaryDto
 import com.aiworkflowstudio.core.model.WorkflowUpdateRequest
 import retrofit2.Response
@@ -44,6 +46,9 @@ interface StudioApiService {
     @GET("api/v1/workflows")
     suspend fun listWorkflows(): List<WorkflowSummaryDto>
 
+    @GET("api/v1/workflows/{id}")
+    suspend fun getWorkflow(@Path("id") id: String): WorkflowDetailDto
+
     @POST("api/v1/workflows")
     suspend fun createWorkflow(@Body body: WorkflowCreateRequest): WorkflowDetailDto
 
@@ -58,6 +63,15 @@ interface StudioApiService {
 
     @POST("api/v1/workflows/{id}/duplicate")
     suspend fun duplicateWorkflow(@Path("id") id: String): WorkflowDetailDto
+
+    @POST("api/v1/workflows/validate")
+    suspend fun validateWorkflow(@Body body: WorkflowDocumentV1): ValidationResultDto
+
+    @GET("api/v1/workflows/{id}/export")
+    suspend fun exportWorkflow(@Path("id") id: String): WorkflowDocumentV1
+
+    @POST("api/v1/workflows/import")
+    suspend fun importWorkflow(@Body body: WorkflowDocumentV1): WorkflowDetailDto
 
     @GET("api/v1/executions")
     suspend fun listExecutions(@Query("limit") limit: Int = 50): List<ExecutionSummaryDto>

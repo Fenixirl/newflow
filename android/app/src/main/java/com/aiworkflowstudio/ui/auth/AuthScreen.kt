@@ -8,7 +8,9 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -57,8 +59,10 @@ fun AuthScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
+                .statusBarsPadding()
+                .navigationBarsPadding()
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 24.dp, vertical = 48.dp),
+                .padding(horizontal = 24.dp, vertical = 32.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             Text(
@@ -67,7 +71,7 @@ fun AuthScreen(
                 color = MaterialTheme.colorScheme.onBackground,
             )
             Text(
-                text = "Connect to your independent automation backend. Workflows continue running even when this device is offline.",
+                text = "Connect to your self-hosted automation backend. Workflows continue running even when this device is offline.",
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -85,25 +89,25 @@ fun AuthScreen(
 
             Card(
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                 shape = RoundedCornerShape(16.dp),
             ) {
                 Column(
                     modifier = Modifier.padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Text("Backend Server", style = MaterialTheme.typography.titleMedium)
+                        Text("Backend server", style = MaterialTheme.typography.titleMedium)
                         StatusPill(state.health?.status ?: "unreachable")
                     }
                     OutlinedTextField(
                         value = serverUrl,
                         onValueChange = { serverUrl = it },
-                        label = { Text("Server URL (HTTPS recommended)") },
+                        label = { Text("Server URL") },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
                     )
@@ -112,7 +116,7 @@ fun AuthScreen(
                             Text("Save URL")
                         }
                         OutlinedButton(onClick = onTestHealth) {
-                            Text("Check Health")
+                            Text("Check health")
                         }
                     }
                 }
@@ -120,7 +124,7 @@ fun AuthScreen(
 
             Card(
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                 shape = RoundedCornerShape(16.dp),
             ) {
                 Column(
@@ -128,14 +132,14 @@ fun AuthScreen(
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     Text(
-                        text = if (isRegister) "Create Account" else "Sign In",
+                        text = if (isRegister) "Create account" else "Sign in",
                         style = MaterialTheme.typography.titleLarge,
                     )
                     if (isRegister) {
                         OutlinedTextField(
                             value = displayName,
                             onValueChange = { displayName = it },
-                            label = { Text("Display Name") },
+                            label = { Text("Display name") },
                             singleLine = true,
                             modifier = Modifier.fillMaxWidth(),
                         )
@@ -164,7 +168,7 @@ fun AuthScreen(
                         enabled = !state.isBusy,
                         modifier = Modifier.fillMaxWidth(),
                     ) {
-                        Text(if (isRegister) "Create Account" else "Sign In")
+                        Text(if (isRegister) "Create account" else "Sign in")
                     }
                     TextButton(
                         onClick = { isRegister = !isRegister },
@@ -172,7 +176,7 @@ fun AuthScreen(
                     ) {
                         Text(
                             if (isRegister) "Already have an account? Sign in"
-                            else "New here? Create an account"
+                            else "New here? Create an account",
                         )
                     }
                 }

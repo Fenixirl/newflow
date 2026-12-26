@@ -16,18 +16,21 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.unit.dp
-import com.aiworkflowstudio.core.designsystem.CatAi
-import com.aiworkflowstudio.core.designsystem.CyanAccent
-import com.aiworkflowstudio.core.designsystem.EmeraldSuccess
-import com.aiworkflowstudio.core.designsystem.IndigoPrimary
-import com.aiworkflowstudio.core.designsystem.RoseError
+import com.aiworkflowstudio.core.designsystem.FigureTextStyle
+import com.aiworkflowstudio.core.designsystem.TabularMonoStyle
+import com.aiworkflowstudio.core.designsystem.semanticMuted
+import com.aiworkflowstudio.core.designsystem.semanticNegative
+import com.aiworkflowstudio.core.designsystem.semanticPositive
 import com.aiworkflowstudio.ui.StudioUiState
 import com.aiworkflowstudio.ui.components.EmptyStateCard
 import com.aiworkflowstudio.ui.components.StatCard
@@ -40,6 +43,8 @@ fun HomeScreen(
     onOpenWorkflows: () -> Unit,
     onOpenAiStudio: () -> Unit,
 ) {
+    val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
+    val mutedColor = semanticMuted(isDark)
     val dash = state.dashboard
     val totalWorkflows = dash?.totalWorkflows ?: state.workflows.size
     val activeWorkflows = dash?.activeWorkflows ?: state.workflows.count { it.isActive }
@@ -51,12 +56,12 @@ fun HomeScreen(
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(16.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
             Card(
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                 shape = RoundedCornerShape(16.dp),
             ) {
                 Row(
@@ -66,21 +71,26 @@ fun HomeScreen(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Column(modifier = Modifier.weight(1f)) {
+                    Column(
+                        modifier = Modifier
+                            .weight(1f)
+                            .padding(end = 12.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
                         Text(
-                            text = "Backend Connection",
+                            text = "Backend connection",
                             style = MaterialTheme.typography.titleMedium,
                         )
                         Text(
                             text = state.backendUrl,
-                            style = MaterialTheme.typography.bodyMedium,
+                            style = TabularMonoStyle,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                         state.health?.let { h ->
                             Text(
-                                text = "DB: ${h.database} · Redis: ${h.redis} · v${h.version}",
-                                style = MaterialTheme.typography.labelMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                text = "Database ${h.database} · Redis ${h.redis} · v${h.version}",
+                                style = TabularMonoStyle,
+                                color = mutedColor,
                             )
                         }
                     }
@@ -90,35 +100,138 @@ fun HomeScreen(
         }
 
         item {
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                StatCard("Total Workflows", totalWorkflows.toString(), IndigoPrimary, Modifier.weight(1f))
-                StatCard("Active", activeWorkflows.toString(), EmeraldSuccess, Modifier.weight(1f))
-            }
-        }
-        item {
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                StatCard("Executions", totalExecs.toString(), CyanAccent, Modifier.weight(1f))
-                StatCard("AI Providers", connectedProviders.toString(), CatAi, Modifier.weight(1f))
-            }
-        }
-        item {
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                StatCard("Succeeded", successExecs.toString(), EmeraldSuccess, Modifier.weight(1f))
-                StatCard("Failed", failedExecs.toString(), RoseError, Modifier.weight(1f))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                StatCard(
+                    label = "Workflows",
+                    value = totalWorkflows.toString(),
+                    modifier = Modifier.weight(1f),
+                )
+                StatCard(
+                    label = "Active",
+                    value = activeWorkflows.toString(),
+                    dotColor = if (activeWorkflows > 0) semanticPositive(isDark) else null,
+                    modifier = Modifier.weight(1f),
+                )
+                StatCard(
+                    label = "Providers",
+                    value = connectedProviders.toString(),
+                    modifier = Modifier.weight(1f),
+                )
             }
         }
 
         item {
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Button(onClick = onOpenWorkflows) { Text("Manage Workflows") }
-                OutlinedButton(onClick = onOpenAiStudio) { Text("AI Providers") }
-                OutlinedButton(onClick = onRefresh) { Text("Refresh") }
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                shape = RoundedCornerShape(12.dp),
+            ) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            text = "Executions",
+                            style = MaterialTheme.typography.titleMedium,
+                        )
+                        Text(
+                            text = "Database total",
+                            style = TabularMonoStyle,
+                            color = mutedColor,
+                        )
+                    }
+                    Spacer(modifier = Modifier.height(12.dp))
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                    Spacer(modifier = Modifier.height(12.dp))
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(16.dp),
+                    ) {
+                        Column(
+                            modifier = Modifier.weight(1f),
+                            verticalArrangement = Arrangement.spacedBy(4.dp),
+                        ) {
+                            Text(
+                                text = "Total",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            Text(
+                                text = totalExecs.toString(),
+                                style = FigureTextStyle,
+                                color = MaterialTheme.colorScheme.onSurface,
+                            )
+                        }
+                        Column(
+                            modifier = Modifier.weight(1f),
+                            verticalArrangement = Arrangement.spacedBy(4.dp),
+                        ) {
+                            Text(
+                                text = "Succeeded",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            Text(
+                                text = successExecs.toString(),
+                                style = FigureTextStyle,
+                                color = MaterialTheme.colorScheme.onSurface,
+                            )
+                        }
+                        Column(
+                            modifier = Modifier.weight(1f),
+                            verticalArrangement = Arrangement.spacedBy(4.dp),
+                        ) {
+                            Text(
+                                text = "Failed",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            Text(
+                                text = failedExecs.toString(),
+                                style = FigureTextStyle,
+                                color = if (failedExecs > 0) {
+                                    semanticNegative(isDark)
+                                } else {
+                                    MaterialTheme.colorScheme.onSurface
+                                },
+                            )
+                        }
+                    }
+                }
+            }
+        }
+
+        item {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Button(onClick = onOpenWorkflows) { Text("Manage workflows") }
+                OutlinedButton(onClick = onOpenAiStudio) { Text("AI providers") }
             }
         }
 
         item {
             Spacer(modifier = Modifier.height(4.dp))
-            Text("Recent Activity", style = MaterialTheme.typography.titleLarge)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text("Recent activity", style = MaterialTheme.typography.titleLarge)
+                TextButton(onClick = onRefresh) {
+                    Text(
+                        text = "Refresh",
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
         }
 
         val recent = dash?.recentExecutions.orEmpty()
@@ -126,28 +239,34 @@ fun HomeScreen(
             item {
                 EmptyStateCard(
                     title = "No executions yet",
-                    description = "Phase 1 foundation is connected. Workflow graph execution and live monitoring arrive in Phase 3.",
+                    description = "Workflow graph execution and live monitoring arrive in Phase 3. Create and edit draft workflows from Workflows.",
                 )
             }
         } else {
             items(recent, key = { it.id }) { exec ->
                 Card(
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.45f)),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                    shape = RoundedCornerShape(12.dp),
                 ) {
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(14.dp),
+                            .padding(16.dp),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Column(modifier = Modifier.weight(1f)) {
+                        Column(
+                            modifier = Modifier
+                                .weight(1f)
+                                .padding(end = 12.dp),
+                            verticalArrangement = Arrangement.spacedBy(4.dp),
+                        ) {
                             Text(exec.workflowName, style = MaterialTheme.typography.titleMedium)
                             Text(
                                 "${exec.triggerType} · ${exec.startedAt}",
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                style = TabularMonoStyle,
+                                color = mutedColor,
                             )
                         }
                         StatusPill(exec.status)

@@ -10,25 +10,31 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
 private val DarkColorScheme = darkColorScheme(
-    primary = IndigoPrimary,
-    onPrimary = Color.White,
-    secondary = CyanAccent,
-    onSecondary = Color(0xFF001F26),
+    primary = TextPrimaryDark,
+    onPrimary = GraphiteDeepDark,
+    secondary = TealAccentDark,
+    onSecondary = Color(0xFF042F2E),
     background = ObsidianBg,
     onBackground = TextPrimaryDark,
     surface = SlateSurface,
     onSurface = TextPrimaryDark,
     surfaceVariant = SlateSurfaceVariant,
     onSurfaceVariant = TextSecondaryDark,
+    surfaceContainerLowest = GraphiteDeepDark,
+    surfaceContainerLow = ObsidianBg,
+    surfaceContainer = SlateSurface,
+    surfaceContainerHigh = SlateSurfaceVariant,
+    surfaceContainerHighest = Color(0xFF2B2B2F),
     outline = SlateOutline,
-    error = RoseError,
-    onError = Color.White,
+    outlineVariant = HairlineDark,
+    error = NegativeDark,
+    onError = GraphiteDeepDark,
 )
 
 private val LightColorScheme = lightColorScheme(
-    primary = IndigoPrimaryLight,
+    primary = TextPrimaryLight,
     onPrimary = Color.White,
-    secondary = Color(0xFF0284C7),
+    secondary = TealAccentLight,
     onSecondary = Color.White,
     background = LightBg,
     onBackground = TextPrimaryLight,
@@ -36,15 +42,21 @@ private val LightColorScheme = lightColorScheme(
     onSurface = TextPrimaryLight,
     surfaceVariant = LightSurfaceVariant,
     onSurfaceVariant = TextSecondaryLight,
+    surfaceContainerLowest = LightSurface,
+    surfaceContainerLow = LightBg,
+    surfaceContainer = LightSurface,
+    surfaceContainerHigh = LightSurfaceVariant,
+    surfaceContainerHighest = Color(0xFFEBEBEE),
     outline = LightOutline,
-    error = RoseError,
+    outlineVariant = HairlineLight,
+    error = NegativeLight,
     onError = Color.White,
 )
 
 private val StudioShapes = Shapes(
-    small = RoundedCornerShape(10.dp),
-    medium = RoundedCornerShape(14.dp),
-    large = RoundedCornerShape(20.dp),
+    small = RoundedCornerShape(8.dp),
+    medium = RoundedCornerShape(12.dp),
+    large = RoundedCornerShape(16.dp),
 )
 
 @Composable
